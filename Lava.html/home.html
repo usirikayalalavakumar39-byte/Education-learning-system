@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELS - Education Learning System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #050816, #0a0f2d, #14052e);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        .logo {
+            font-size: 60px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            background: linear-gradient(90deg, #00f5ff, #7b61ff, #ff00e5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px #00f5ff;
+        }
+
+        .search-box {
+            width: 70%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid #00f5ff;
+            font-size: 18px;
+        }
+
+        .main {
+            display: flex;
+            margin-top: 25px;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 80vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar h4 {
+            color: #00f5ff;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            transition: .3s;
+        }
+
+        .sidebar a:hover {
+            background: #00f5ff;
+            color: black;
+        }
+
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 245, 255, .3);
+            transition: .4s;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px #00f5ff;
+        }
+
+        .course-card h5 {
+            color: #00f5ff;
+        }
+
+        .course-card p {
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        .btn-course {
+            width: 100%;
+            background: linear-gradient(90deg, #00f5ff, #7b61ff);
+            border: none;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00f5ff;
+            border-radius: 10px;
+        }
+
+        @media(max-width:768px) {
+
+            .main {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+
+            .search-box {
+                width: 95%;
+            }
+
+            .logo {
+                font-size: 40px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container-fluid">
+
+        <div class="logo">
+            ELS
+        </div>
+
+        <div class="text-center mb-3">
+            <h5>Education Learning System</h5>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search Any Course In The World...">
+        </div>
+
+        <div class="main">
+
+            <div class="sidebar">
+
+                <h4>Categories</h4>
+
+                <a href="#">Science</a>
+                <a href="#">Engineering</a>
+                <a href="#">Medical</a>
+                <a href="#">Commerce</a>
+                <a href="#">Arts</a>
+                <a href="#">Law</a>
+                <a href="#">Computer Science</a>
+                <a href="#">Cyber Security</a>
+                <a href="#">Artificial Intelligence</a>
+                <a href="#">Machine Learning</a>
+                <a href="#">Data Science</a>
+                <a href="#">Cloud Computing</a>
+                <a href="#">Web Development</a>
+                <a href="#">Mobile Development</a>
+                <a href="#">Digital Marketing</a>
+                <a href="#">Languages</a>
+                <a href="#">Government Exams</a>
+                <a href="#">Finance</a>
+                <a href="#">Architecture</a>
+                <a href="#">Robotics</a>
+
+            </div>
+
+            <div class="content">
+
+                <div class="course-grid" id="courseGrid">
+
+                    <div class="course-card">
+                        <h5>Python Programming</h5>
+                        <p>Learn Python from beginner to advanced.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Web Development</h5>
+                        <p>HTML CSS Bootstrap JavaScript React.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Artificial Intelligence</h5>
+                        <p>Modern AI concepts and applications.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Machine Learning</h5>
+                        <p>Build predictive ML models.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Cyber Security</h5>
+                        <p>Ethical hacking and security basics.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Data Science</h5>
+                        <p>Analyze and visualize large datasets.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Medical Science</h5>
+                        <p>Medical and healthcare studies.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Mechanical Engineering</h5>
+                        <p>Engineering design and mechanics.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Electrical Engineering</h5>
+                        <p>Power systems and electronics.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Digital Marketing</h5>
+                        <p>SEO, Ads, Branding and Growth.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Finance</h5>
+                        <p>Accounting and Financial Management.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                    <div class="course-card">
+                        <h5>Law</h5>
+                        <p>Legal studies and regulations.</p>
+                        <button class="btn-course">View Course</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("keyup", function () {
+
+            let filter = searchInput.value.toLowerCase();
+
+            let cards = document.querySelectorAll(".course-card");
+
+            cards.forEach(card => {
+
+                let text = card.innerText.toLowerCase();
+
+                if (text.includes(filter)) {
+                    card.style.display = "";
+                }
+                else {
+                    card.style.display = "none";
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
